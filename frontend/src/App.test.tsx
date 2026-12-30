@@ -181,7 +181,7 @@ describe('Discover', () => {
     renderExplore();
 
     await screen.findByRole('region', { name: 'Search results' });
-    const logsPicker = screen.getByRole('combobox', { name: 'DATA VIEW' });
+    const logsPicker = screen.getByRole('combobox', { name: 'Data view' });
     expect(within(logsPicker).getByRole('option', { name: 'Application logs' })).toBeInTheDocument();
     expect(within(logsPicker).queryByRole('option', { name: 'Service metrics' })).not.toBeInTheDocument();
 
@@ -456,7 +456,7 @@ describe('Discover', () => {
     vi.mocked(fetch).mockRejectedValue(new TypeError('Failed to fetch'));
     renderExplore();
     await waitFor(() => expect(vi.mocked(fetch)).toHaveBeenCalledTimes(2));
-    expect(screen.getByLabelText('DATA VIEW')).toHaveValue('');
+    expect(screen.getByLabelText('Data view')).toHaveValue('');
     expect(screen.getByRole('button', { name: 'Create data view' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Search' })).toBeDisabled();
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
@@ -515,7 +515,7 @@ describe('Discover', () => {
     expect(screen.getByRole('button', { name: 'Add host.name to selected fields' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Add items.name to selected fields' })).toBeInTheDocument();
     expect(screen.getByRole('region', { name: 'Available Fields' }).querySelector('.field-count')).toHaveTextContent('3');
-    const dataViewHeader = screen.getByLabelText('DATA VIEW').closest('.query-topline') as HTMLElement;
+    const dataViewHeader = screen.getByLabelText('Data view').closest('.query-topline') as HTMLElement;
     expect(dataViewHeader).toHaveTextContent('Application logs');
     expect(dataViewHeader).not.toHaveTextContent('logs-*');
     expect(dataViewHeader).not.toHaveTextContent('@timestamp');
@@ -598,7 +598,7 @@ describe('Discover', () => {
 
     renderExplore();
     expect(await screen.findByText('0 matching documents')).toBeInTheDocument();
-    fireEvent.change(screen.getByLabelText('DATA VIEW'), { target: { value: 'warehouse-view' } });
+    fireEvent.change(screen.getByLabelText('Data view'), { target: { value: 'warehouse-view' } });
 
     expect(await screen.findByRole('textbox', { name: 'SQL query' })).toBeInTheDocument();
     expect(await screen.findByRole('button', { name: 'Expand document row-1' })).toBeInTheDocument();
@@ -653,11 +653,11 @@ describe('Discover', () => {
     expect(screen.getByRole('button', { name: 'Remove event_id from selected fields' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Remove details from selected fields' })).not.toBeInTheDocument();
     fireEvent.change(screen.getByLabelText('Filter fields'), { target: { value: '' } });
-    fireEvent.change(screen.getByLabelText('DATA VIEW'), { target: { value: 'logs-view' } });
+    fireEvent.change(screen.getByLabelText('Data view'), { target: { value: 'logs-view' } });
     await screen.findByText('0 matching documents');
     expect(within(screen.getByRole('region', { name: 'Selected Fields' })).getByRole('img', { name: '@timestamp is the required time field' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Remove event_id from selected fields' })).not.toBeInTheDocument();
-    fireEvent.change(screen.getByLabelText('DATA VIEW'), { target: { value: 'warehouse-view' } });
+    fireEvent.change(screen.getByLabelText('Data view'), { target: { value: 'warehouse-view' } });
     await screen.findByRole('button', { name: 'Remove event_id from selected fields' });
     await screen.findByRole('button', { name: 'Expand document row-1' });
     expect(screen.getByRole('columnheader', { name: 'details' })).toBeInTheDocument();
@@ -780,7 +780,7 @@ describe('Discover', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Create data view' }));
     await screen.findByText('Data view validated and created.');
     fireEvent.click(screen.getByRole('button', { name: 'Explore' }));
-    expect(screen.getByLabelText('DATA VIEW')).toHaveValue('saved-logs');
+    expect(screen.getByLabelText('Data view')).toHaveValue('saved-logs');
     expect(screen.getAllByRole('option', { name: 'Saved logs' })).toHaveLength(1);
     expect(screen.queryByRole('option', { name: 'logs' })).not.toBeInTheDocument();
     await screen.findByText('1 matching documents');
@@ -798,7 +798,7 @@ describe('Discover', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Remove Saved logs' }));
     await screen.findByText('Saved logs removed.');
     fireEvent.click(screen.getByRole('button', { name: 'Explore' }));
-    expect(screen.getByLabelText('DATA VIEW')).toHaveValue('');
+    expect(screen.getByLabelText('Data view')).toHaveValue('');
     expect(screen.queryByRole('option', { name: 'Saved logs' })).not.toBeInTheDocument();
     expect(screen.queryByText('1 matching documents')).not.toBeInTheDocument();
   });

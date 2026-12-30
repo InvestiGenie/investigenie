@@ -1,5 +1,5 @@
 import { Fragment, lazy, Suspense, useEffect, useRef, useState, type FormEvent } from 'react';
-import { ArrowDown, ArrowUp, ArrowUpDown, BookOpen, BrainCircuit, ChevronLeft, ChevronRight, Eye, EyeOff } from 'lucide-react';
+import { ArrowDown, ArrowUp, ArrowUpDown, BookOpen, ChevronLeft, ChevronRight, Cpu, Database, Eye, EyeOff, LayoutGrid, Moon, Plug, Search, SearchCode, Sun } from 'lucide-react';
 import { api, makeSearchRequest, MAX_SEARCH_RECORDS, SEARCH_PAGE_SIZE, type ConnectionSummary, type DataViewSummary, type DocumentResult, type FieldSummary, type SearchHit, type SearchRequest, type SearchResult } from './api';
 import type { DocumentInvestigationSeed } from './InvestiGenieAIPage';
 import ConnectionsPage from './ConnectionsPage';
@@ -502,24 +502,24 @@ export default function App() {
       <aside className="rail" aria-label="Primary navigation">
         <div className="rail-brand"><img className="brand-mark" src={investigenieSpark} alt="" aria-label="InvestiGenie" /><span className="nav-label" aria-hidden="true">InvestiGenie</span></div>
         <nav className="rail-nav" aria-label="Main menu">
-          <button className={`rail-button${activePage === 'investigenie-ai' ? ' active' : ''}`} aria-label="InvestiGenie AI" title="InvestiGenie AI" onClick={() => navigateTo('investigenie-ai')}><span className="rail-icon" aria-hidden="true"><BrainCircuit size={19} /></span><span className="nav-label">InvestiGenie AI</span></button>
-          <button className={`rail-button${activePage === 'discover' ? ' active' : ''}`} aria-label="Explore" title="Explore" onClick={() => navigateTo('discover')}><span className="rail-icon" aria-hidden="true">⌕</span><span className="nav-label">Explore</span></button>
-          <button className={`rail-button${activePage === 'dashboard' ? ' active' : ''}`} aria-label="Dashboard" title="Dashboard" onClick={() => navigateTo('dashboard')}><span className="rail-icon" aria-hidden="true">▦</span><span className="nav-label">Dashboard</span></button>
+          <button className={`rail-button${activePage === 'investigenie-ai' ? ' active' : ''}`} aria-label="InvestiGenie AI" title="InvestiGenie AI" onClick={() => navigateTo('investigenie-ai')}><span className="rail-icon" aria-hidden="true"><SearchCode size={18} strokeWidth={1.5} /></span><span className="nav-label">InvestiGenie AI</span></button>
+          <button className={`rail-button${activePage === 'discover' ? ' active' : ''}`} aria-label="Explore" title="Explore" onClick={() => navigateTo('discover')}><span className="rail-icon" aria-hidden="true"><Search size={18} strokeWidth={1.5} /></span><span className="nav-label">Explore</span></button>
+          <button className={`rail-button${activePage === 'dashboard' ? ' active' : ''}`} aria-label="Dashboard" title="Dashboard" onClick={() => navigateTo('dashboard')}><span className="rail-icon" aria-hidden="true"><LayoutGrid size={18} strokeWidth={1.5} /></span><span className="nav-label">Dashboard</span></button>
           <div className="rail-nav-group" role="group" aria-label="Management">
             <span className="rail-group-label">Management</span>
-            <button className={`rail-button${activePage === 'knowledge' ? ' active' : ''}`} aria-label="Knowledge" title="Knowledge" onClick={() => navigateTo('knowledge')}><span className="rail-icon" aria-hidden="true"><BookOpen size={18} /></span><span className="nav-label">Knowledge</span></button>
-            <button className={`rail-button${activePage === 'ai-models' ? ' active' : ''}`} aria-label="AI Models" title="AI Models" onClick={() => navigateTo('ai-models')}><span className="rail-icon" aria-hidden="true"><BrainCircuit size={18} /></span><span className="nav-label">AI Models</span></button>
-            <button className={`rail-button${activePage === 'connections' ? ' active' : ''}`} aria-label="Connections" title="Connections" onClick={() => navigateTo('connections')}><span className="rail-icon" aria-hidden="true">⌘</span><span className="nav-label">Connections</span></button>
-            <button className={`rail-button${activePage === 'data-views' ? ' active' : ''}`} aria-label="Data Views" title="Data Views" onClick={() => navigateTo('data-views')}><span className="rail-icon" aria-hidden="true">◫</span><span className="nav-label">Data Views</span></button>
+            <button className={`rail-button${activePage === 'knowledge' ? ' active' : ''}`} aria-label="Knowledge" title="Knowledge" onClick={() => navigateTo('knowledge')}><span className="rail-icon" aria-hidden="true"><BookOpen size={18} strokeWidth={1.5} /></span><span className="nav-label">Knowledge</span></button>
+            <button className={`rail-button${activePage === 'ai-models' ? ' active' : ''}`} aria-label="AI Models" title="AI Models" onClick={() => navigateTo('ai-models')}><span className="rail-icon" aria-hidden="true"><Cpu size={18} strokeWidth={1.5} /></span><span className="nav-label">AI Models</span></button>
+            <button className={`rail-button${activePage === 'connections' ? ' active' : ''}`} aria-label="Connections" title="Connections" onClick={() => navigateTo('connections')}><span className="rail-icon" aria-hidden="true"><Plug size={18} strokeWidth={1.5} /></span><span className="nav-label">Connections</span></button>
+            <button className={`rail-button${activePage === 'data-views' ? ' active' : ''}`} aria-label="Data Views" title="Data Views" onClick={() => navigateTo('data-views')}><span className="rail-icon" aria-hidden="true"><Database size={18} strokeWidth={1.5} /></span><span className="nav-label">Data Views</span></button>
           </div>
         </nav>
-        <div className="rail-bottom"><button className="rail-toggle" aria-label={navExpanded ? 'Collapse menu' : 'Expand menu'} title={navExpanded ? 'Collapse menu' : 'Expand menu'} aria-expanded={navExpanded} onClick={() => setNavExpanded((expanded) => !expanded)}><span aria-hidden="true">{navExpanded ? '‹' : '›'}</span><span className="nav-label">{navExpanded ? 'Collapse' : 'Expand menu'}</span></button></div>
+        <div className="rail-bottom"><button className="rail-toggle" aria-label={navExpanded ? 'Collapse menu' : 'Expand menu'} title={navExpanded ? 'Collapse menu' : 'Expand menu'} aria-expanded={navExpanded} onClick={() => setNavExpanded((expanded) => !expanded)}><span aria-hidden="true">{navExpanded ? <ChevronLeft size={16} strokeWidth={1.5} /> : <ChevronRight size={16} strokeWidth={1.5} />}</span><span className="nav-label">{navExpanded ? 'Collapse' : 'Expand menu'}</span></button></div>
       </aside>
 
       <div className="workspace">
         <header className="topbar">
           <div className="breadcrumb"><h1 className="workspace-title">{activePage === 'dashboard' ? 'Dashboard' : activePage === 'knowledge' ? 'Knowledge' : activePage === 'connections' ? 'Connections' : activePage === 'data-views' ? 'Data Views' : activePage === 'ai-models' ? 'AI Models' : activePage === 'investigenie-ai' ? 'InvestiGenie AI' : 'Explore'}</h1></div>
-          <div className="topbar-right"><button className="theme-toggle" type="button" aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`} aria-pressed={theme === 'dark'} title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`} onClick={() => setTheme((current) => current === 'light' ? 'dark' : 'light')}><span aria-hidden="true">{theme === 'light' ? '☾' : '☀'}</span></button></div>
+          <div className="topbar-right"><button className="theme-toggle" type="button" aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`} aria-pressed={theme === 'dark'} title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`} onClick={() => setTheme((current) => current === 'light' ? 'dark' : 'light')}><span aria-hidden="true">{theme === 'light' ? <Moon size={16} strokeWidth={1.5} /> : <Sun size={16} strokeWidth={1.5} />}</span></button></div>
         </header>
 
         {activePage === 'investigenie-ai'
@@ -567,7 +567,7 @@ export default function App() {
           <section className="main-column">
             <section className="query-panel" aria-label="Search controls">
               <div className="query-topline">
-                <label className="select-label" htmlFor="data-view-select">DATA VIEW</label>
+                <label className="select-label" htmlFor="data-view-select">Data view</label>
                 <select id="data-view-select" value={selectedDataView?.id ?? ''} onChange={(event) => { setSelectedDataViewId(event.target.value); setQuery(''); setSortBy(''); setSortOrder('desc'); setBreakdownField(''); setResults(null); }}>
                   {logDataViews.length === 0 && <option value="">No log data views</option>}
                   {logDataViews.map((view) => <option key={view.id} value={view.id}>{view.name}</option>)}
@@ -630,7 +630,7 @@ export default function App() {
                 {results && <div className="results-timing"><span className="query-duration">Took {results.took ?? '—'} ms</span>{results.timed_out && <span className="timeout-label">Timed out; results may be partial</span>}</div>}
               </div>
 
-              {!results && !loading && !error && <div className="empty-state"><div className="empty-glyph">⌕</div>{!selectedDataView ? <><h3>No data views available</h3><button className="sample-query" onClick={() => navigateTo('data-views')}>Create data view</button></> : <><h3>Start with a search</h3><p>{queryMetadata ? applyQueryTemplate(queryMetadata.help, queryMetadata, { index: selectedIndex, query }) : ''}</p></>}</div>}
+              {!results && !loading && !error && <div className="empty-state"><div className="empty-glyph"><Search size={20} strokeWidth={1.5} /></div>{!selectedDataView ? <><h3>No data views available</h3><button className="sample-query" onClick={() => navigateTo('data-views')}>Create data view</button></> : <><h3>Start with a search</h3><p>{queryMetadata ? applyQueryTemplate(queryMetadata.help, queryMetadata, { index: selectedIndex, query }) : ''}</p></>}</div>}
               {loading && <div className="loading-state"><span className="spinner dark" /> Querying {integration?.display_name}…</div>}
               {results && !loading && results.hits.length === 0 && <div className="empty-state compact"><h3>No matching documents</h3><p>Try changing the query and search again.</p></div>}
 
@@ -652,7 +652,7 @@ export default function App() {
                         return <Fragment key={hitKey}>
                           <tr>
                             <td className="time-cell" title={timeZone}>{displayField(histogramField ?? '', timestamp)}</td>
-                            <td><div className="document-row-main"><button className="doc-toggle" aria-expanded={isExpanded} aria-label={`${isExpanded ? 'Collapse' : 'Expand'} document ${hit.id}`} onClick={() => setExpandedHit(isExpanded ? null : hitKey)}><span className={`disclosure${isExpanded ? ' open' : ''}`} aria-hidden="true">›</span><span className="doc-id">{hit.id}</span></button><button type="button" className="icon-button document-investigate" aria-label={`Investigate document ${hit.id}`} title={`Send document ${hit.id} to AI for investigation`} onClick={() => void investigateDocument(hit)}><BrainCircuit size={14} aria-hidden="true" /></button></div><span className="doc-message">{displayValue(message)}</span></td>
+                            <td><div className="document-row-main"><button className="doc-toggle" aria-expanded={isExpanded} aria-label={`${isExpanded ? 'Collapse' : 'Expand'} document ${hit.id}`} onClick={() => setExpandedHit(isExpanded ? null : hitKey)}><span className={`disclosure${isExpanded ? ' open' : ''}`} aria-hidden="true">›</span><span className="doc-id">{hit.id}</span></button><button type="button" className="icon-button document-investigate" aria-label={`Investigate document ${hit.id}`} title={`Send document ${hit.id} to AI for investigation`} onClick={() => void investigateDocument(hit)}><SearchCode size={14} strokeWidth={1.5} aria-hidden="true" /></button></div><span className="doc-message">{displayValue(message)}</span></td>
                             {selectedFields.map((name) => <td className="selected-field-cell" key={name}>{displayField(name, sourceField(hit.source, name))}</td>)}
                           </tr>
                           {isExpanded && <tr className="expanded-row"><td colSpan={2 + selectedFields.length}><div className="source-fields">{sourceFields.map(([name, value]) => <div className="source-field" key={name}><span className="source-field-name">{name}</span><span className="source-field-value">{displayField(name, value)}</span></div>)}</div><button type="button" className="open-document" onClick={() => queryMetadata?.document_mode === 'inline' ? setSelectedDocument({ index: hit.index, id: hit.id, found: true, source: hit.source }) : void openDocument(hit.index, hit.id)}>Open full document <span aria-hidden="true">↗</span></button></td></tr>}
@@ -671,7 +671,7 @@ export default function App() {
           </section>
 
           <aside className="fields-panel" aria-label="Data View Fields">
-            <div className="fields-header"><div><p className="eyebrow">DATA VIEW</p><h2>Data View Fields</h2></div><span className="field-count">{sidebarFields.length}</span></div>
+            <div className="fields-header"><div><p className="eyebrow">Data view</p><h2>Data View Fields</h2></div><span className="field-count">{sidebarFields.length}</span></div>
             <div className="field-search"><span aria-hidden="true">⌕</span><input aria-label="Filter fields" placeholder="Filter fields" value={fieldFilter} onChange={(event) => setFieldFilter(event.target.value)} /></div>
             {!selectedDataView && <p className="panel-hint">Create a data view to explore its fields.</p>}
             {selectedIndex && fields.length === 0 && <p className="panel-hint">No fields found for this data view.</p>}

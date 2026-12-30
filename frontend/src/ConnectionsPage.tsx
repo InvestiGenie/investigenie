@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
+import { ChevronRight, Pencil, Plus, RefreshCw, X } from 'lucide-react';
 import { api, type ConnectionConfiguration, type ConnectionField, type ConnectionSummary, type IntegrationDescriptor } from './api';
 import ConnectionStatus from './ConnectionStatus';
 import IntegrationIcon from './IntegrationIcon';
@@ -163,14 +164,14 @@ export default function ConnectionsPage({ connections, onConnectionsChange }: Co
 
   return <main className="connections-layout">
     <div className="connections-heading">
-      {stage === 'list' && <button className="search-button add-connection-button" onClick={() => { setError(''); setNotice(''); setStage('choose-source'); }}><span aria-hidden="true">＋</span> Add connection</button>}
+      {stage === 'list' && <button className="search-button add-connection-button" onClick={() => { setError(''); setNotice(''); setStage('choose-source'); }}><Plus size={15} strokeWidth={1.5} aria-hidden="true" /> Add connection</button>}
     </div>
 
     {error && <ErrorAlert message={error} onDismiss={() => setError('')} />}
     {notice && <StatusNotice message={notice} />}
 
     {stage === 'list' && <section className="connections-section" aria-labelledby="configured-connections-title">
-      <div className="section-heading"><div><h2 id="configured-connections-title">Saved connections</h2><p>Endpoints are tested before they are added.</p></div><span className="field-count">{connections.length}</span></div>
+      <div className="section-heading"><div><h2 id="configured-connections-title">Saved connections</h2><p>Endpoints are tested before they are added</p></div><span className="field-count">{connections.length}</span></div>
       {connections.length === 0
         ? <p className="connections-empty">No connections available</p>
         : <div className="connection-list">{connections.map((connection) => <article className="connection-row" key={connection.id}>
@@ -178,18 +179,18 @@ export default function ConnectionsPage({ connections, onConnectionsChange }: Co
           <div className="connection-info"><strong>{connection.name}</strong><span>{connection.url}{connection.database ? ` · ${connection.database}` : ''}</span></div>
           <span className="connection-kind">{connection.integration.display_name} · {connection.integration.query_language}</span>
           <ConnectionStatus id={connection.id} revision={connection.revision} />
-          <div className="connection-actions"><button className="edit-connection" aria-label={`Edit ${connection.name}`} title={`Edit ${connection.name}`} onClick={() => editConnection(connection)}>✎</button><button className="remove-connection" aria-label={`Remove ${connection.name}`} title={`Remove ${connection.name}`} onClick={() => void removeConnection(connection)}>×</button></div>
+          <div className="connection-actions"><button className="edit-connection" aria-label={`Edit ${connection.name}`} title={`Edit ${connection.name}`} onClick={() => editConnection(connection)}><Pencil size={15} strokeWidth={1.5} aria-hidden="true" /></button><button className="remove-connection" aria-label={`Remove ${connection.name}`} title={`Remove ${connection.name}`} onClick={() => void removeConnection(connection)}><X size={15} strokeWidth={1.5} aria-hidden="true" /></button></div>
         </article>)}</div>}
     </section>}
 
     {stage === 'choose-source' && <section className="connections-section source-choice-section" aria-labelledby="choose-source-title">
-      <div className="section-heading"><div><h2 id="choose-source-title">Choose a data source</h2><p>Select the type of connection to configure.</p></div><button className="quiet-button" onClick={() => { setError(''); setStage('list'); }}>Cancel</button></div>
-      {integrationStatus === 'loading' ? <p className="connections-empty" role="status">Loading data sources...</p>
-        : integrationStatus === 'failed' ? <div className="alert" role="alert"><span className="alert-symbol">!</span><span>{integrationError}</span><button className="icon-button" aria-label="Retry data sources" title="Retry data sources" onClick={() => setIntegrationAttempt((attempt) => attempt + 1)}>↻</button></div>
+      <div className="section-heading"><div><h2 id="choose-source-title">Choose a data source</h2><p>Select the type of connection to configure</p></div><button className="quiet-button" onClick={() => { setError(''); setStage('list'); }}>Cancel</button></div>
+      {integrationStatus === 'loading' ? <p className="connections-empty" role="status">Loading data sources…</p>
+        : integrationStatus === 'failed' ? <div className="alert" role="alert"><span className="alert-symbol">!</span><span>{integrationError}</span><button className="icon-button" aria-label="Retry data sources" title="Retry data sources" onClick={() => setIntegrationAttempt((attempt) => attempt + 1)}><RefreshCw size={15} strokeWidth={1.5} aria-hidden="true" /></button></div>
         : integrations.length === 0
         ? <p className="connections-empty">No integrations are registered in the backend.</p>
         : <div className="source-choice-list">{integrations.map((integration) => <button className="source-choice" key={integration.id} onClick={() => chooseIntegration(integration)}>
-          <IntegrationIcon integration={integration} /><span><strong>{integration.display_name}</strong><small>{integration.query_language} · {integration.description}</small></span><span className="source-choice-arrow" aria-hidden="true">›</span>
+          <IntegrationIcon integration={integration} /><span><strong>{integration.display_name}</strong><small>{integration.query_language} · {integration.description}</small></span><span className="source-choice-arrow" aria-hidden="true"><ChevronRight size={16} strokeWidth={1.5} /></span>
         </button>)}</div>}
     </section>}
 

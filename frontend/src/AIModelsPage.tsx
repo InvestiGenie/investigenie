@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
+import { Pencil, Plug, Plus, RefreshCw, X } from 'lucide-react';
 import { api, type AIModelRequest, type AIModelSummary } from './api';
 import { errorMessage } from './format';
 import { ErrorAlert, StatusNotice } from './PageFeedback';
@@ -96,27 +97,27 @@ export default function AIModelsPage() {
 
   return <main className="connections-layout ai-models-layout">
     <div className="connections-heading">
-      {!formOpen && models.length > 0 && <button className="search-button add-connection-button" onClick={() => configure()}><span aria-hidden="true">＋</span> Add AI model</button>}
+      {!formOpen && models.length > 0 && <button className="search-button add-connection-button" onClick={() => configure()}><Plus size={15} strokeWidth={1.5} aria-hidden="true" /> Add AI model</button>}
     </div>
     {error && <ErrorAlert message={error} onDismiss={() => setError('')} />}
-    {loadError && <div className="alert" role="alert"><span className="alert-symbol">!</span><span>{loadError}</span><button className="icon-button" aria-label="Retry loading AI models" title="Retry loading AI models" onClick={() => setRefreshAttempt((attempt) => attempt + 1)}>↻</button></div>}
+    {loadError && <div className="alert" role="alert"><span className="alert-symbol">!</span><span>{loadError}</span><button className="icon-button" aria-label="Retry loading AI models" title="Retry loading AI models" onClick={() => setRefreshAttempt((attempt) => attempt + 1)}><RefreshCw size={15} strokeWidth={1.5} aria-hidden="true" /></button></div>}
     {notice && <StatusNotice message={notice} />}
 
     {!editingModel && <section className="connections-section" aria-labelledby="saved-ai-models-title">
-      <div className="section-heading"><div><h2 id="saved-ai-models-title">Saved AI models</h2><p>Provider connections are tested by the server before they are saved.</p></div><span className="field-count">{models.length}</span></div>
-      {loading ? <p className="connections-empty" role="status">Loading AI models...</p>
-        : models.length === 0 && !formOpen ? <div className="connections-empty ai-models-empty"><h3>No AI models configured</h3><p>Add a provider endpoint and model to start investigations.</p><button className="search-button" onClick={() => configure()}>Add AI model</button></div>
+      <div className="section-heading"><div><h2 id="saved-ai-models-title">Saved AI models</h2><p>Provider connections are tested by the server before they are saved</p></div><span className="field-count">{models.length}</span></div>
+      {loading ? <p className="connections-empty" role="status">Loading AI models…</p>
+        : models.length === 0 && !formOpen ? <div className="connections-empty ai-models-empty"><h3>No AI models configured</h3><p>Add a provider endpoint and model to start investigations</p><button className="search-button" onClick={() => configure()}>Add AI model</button></div>
         : <div className="connection-list">{models.map((model) => <article className="ai-model-row" key={model.id}>
           <span className="source-mark ai-model-mark" aria-hidden="true">AI</span>
           <div className="connection-info"><strong>{model.name}</strong><span>{model.api_url} · {model.model}</span></div>
           <span className="ai-model-revision" title={`Revision ${model.revision}`}>Revision {model.revision}</span>
           <span className="ai-model-key-status">API key saved</span>
-          <div className="connection-actions"><button className="edit-connection" aria-label={`Edit ${model.name}`} title={`Edit ${model.name}`} onClick={() => configure(model)}>✎</button><button className="remove-connection" aria-label={`Remove ${model.name}`} title={`Remove ${model.name}`} onClick={() => void removeModel(model)}>×</button></div>
+          <div className="connection-actions"><button className="edit-connection" aria-label={`Edit ${model.name}`} title={`Edit ${model.name}`} onClick={() => configure(model)}><Pencil size={15} strokeWidth={1.5} aria-hidden="true" /></button><button className="remove-connection" aria-label={`Remove ${model.name}`} title={`Remove ${model.name}`} onClick={() => void removeModel(model)}><X size={15} strokeWidth={1.5} aria-hidden="true" /></button></div>
         </article>)}</div>}
     </section>}
 
     {formOpen && <section className="connections-section add-connection-section" aria-labelledby="ai-model-form-title">
-      <div className="section-heading"><div><h2 id="ai-model-form-title">{editingModel ? 'Edit AI model' : 'Add AI model'}</h2><p>Credentials stay on the server; the provider is tested when you save.</p></div><button className="quiet-button" disabled={busy} onClick={() => { resetForm(); setError(''); }}>Cancel</button></div>
+      <div className="section-heading"><div><h2 id="ai-model-form-title">{editingModel ? 'Edit AI model' : 'Add AI model'}</h2><p>Credentials stay on the server; the provider is tested when you save</p></div><button className="quiet-button" disabled={busy} onClick={() => { resetForm(); setError(''); }}>Cancel</button></div>
       <form className="connection-form" onSubmit={(event) => void saveModel(event)}>
         <div className="form-grid">
           <label className="form-field-full">Profile name<input required maxLength={64} value={name} onChange={(event) => setName(event.target.value)} placeholder="Production analysis" /></label>
@@ -126,7 +127,7 @@ export default function AIModelsPage() {
           {(!editingModel || replaceKey) && <label className="form-field-full">API key<input required={!editingModel || replaceKey} type="password" value={apiKey} onChange={(event) => setApiKey(event.target.value)} placeholder={editingModel ? 'Enter a new API key' : 'Provider API key'} autoComplete="new-password" /></label>}
           {editingModel && !replaceKey && <p className="ai-model-key-hint form-field-full">An API key is already saved. Leave it unchanged, or select “Replace API key”.</p>}
         </div>
-        <div className="connection-form-footer"><span>Profile revision {editingModel?.revision ?? 'New'}</span><button className="search-button" type="submit" disabled={busy}>{busy ? <span className="spinner" /> : <span aria-hidden="true">⌁</span>}{busy ? 'Testing connection' : editingModel ? 'Test and save changes' : 'Test and save'}</button></div>
+        <div className="connection-form-footer"><span>Profile revision {editingModel?.revision ?? 'New'}</span><button className="search-button" type="submit" disabled={busy}>{busy ? <span className="spinner" /> : <Plug size={15} strokeWidth={1.5} aria-hidden="true" />}{busy ? 'Testing connection' : editingModel ? 'Test and save changes' : 'Test and save'}</button></div>
       </form>
     </section>}
   </main>;

@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
+import { Pencil, Plus, X } from 'lucide-react';
 import { api, type ConnectionSummary, type DataViewSummary, type ExploreMode, type FieldSummary, type IndexSummary } from './api';
 import IntegrationIcon from './IntegrationIcon';
 import SearchableSelect from './SearchableSelect';
@@ -133,14 +134,14 @@ export default function DataViewsPage({ connections, dataViews, onDataViewsChang
 
   return <main className="connections-layout data-views-layout">
     <div className="connections-heading">
-      {stage === 'list' && <button className="search-button add-connection-button" onClick={() => configureDataView()}><span aria-hidden="true">＋</span> Add data view</button>}
+      {stage === 'list' && <button className="search-button add-connection-button" onClick={() => configureDataView()}><Plus size={15} strokeWidth={1.5} aria-hidden="true" /> Add data view</button>}
     </div>
 
     {error && <ErrorAlert message={error} onDismiss={() => setError('')} />}
     {notice && <StatusNotice message={notice} />}
 
     {stage === 'list' && <section className="connections-section" aria-labelledby="saved-data-views-title">
-      <div className="section-heading"><div><h2 id="saved-data-views-title">Saved data views</h2><p>Only validated data views are available in Discover.</p></div><span className="field-count">{dataViews.length}</span></div>
+      <div className="section-heading"><div><h2 id="saved-data-views-title">Saved data views</h2><p>Only validated data views are available in Explore</p></div><span className="field-count">{dataViews.length}</span></div>
       {dataViews.length === 0
         ? <p className="connections-empty">No data views available</p>
         : <div className="connection-list">{dataViews.map((view) => {
@@ -148,8 +149,8 @@ export default function DataViewsPage({ connections, dataViews, onDataViewsChang
           return <article className="data-view-row" key={view.id}>
             <IntegrationIcon integration={connection?.integration} />
             <div className="connection-info"><strong>{view.name}</strong><span>{connection?.name ?? 'Unavailable connection'} · {view.index}</span></div>
-            <span className="connection-kind">{(view.explore_mode ?? defaultMode(view.connection_id)).toUpperCase()} Explore · {view.time_field}</span>
-            <div className="connection-actions"><button className="edit-connection" aria-label={`Edit ${view.name}`} title={`Edit ${view.name}`} onClick={() => configureDataView(view)}>✎</button><button className="remove-connection" aria-label={`Remove ${view.name}`} title={`Remove ${view.name}`} onClick={() => void removeDataView(view)}>×</button></div>
+            <span className="connection-kind">{(view.explore_mode ?? defaultMode(view.connection_id))} Explore · {view.time_field}</span>
+            <div className="connection-actions"><button className="edit-connection" aria-label={`Edit ${view.name}`} title={`Edit ${view.name}`} onClick={() => configureDataView(view)}><Pencil size={15} strokeWidth={1.5} aria-hidden="true" /></button><button className="remove-connection" aria-label={`Remove ${view.name}`} title={`Remove ${view.name}`} onClick={() => void removeDataView(view)}><X size={15} strokeWidth={1.5} aria-hidden="true" /></button></div>
           </article>;
         })}</div>}
     </section>}
