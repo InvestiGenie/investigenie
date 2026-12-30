@@ -1095,10 +1095,8 @@ async fn scoped_duplicate_query_clarification_executes_all_time_sql_and_returns_
                     .is_some_and(|context| context.contains(original_question))
                 && input["available_views"][0]["supports_group_count"] == true
                 && input["available_views"][0]["fields"]
-                    .as_array()
-                    .unwrap()
-                    .iter()
-                    .any(|field| field["name"] == "login")
+                    .as_str()
+                    .is_some_and(|table| table.starts_with("fields[") && table.contains("login"))
         })
         .respond_with(ResponseTemplate::new(200).set_body_json(json!({
             "choices": [{"message": {"content": "{\"mode\":\"data_query\",\"data_query\":{\"data_view_id\":\"login-view\",\"group_by\":[],\"filters\":[],\"minimum_count\":2,\"limit\":50}}"}}],
@@ -1709,10 +1707,10 @@ async fn assert_bounded_ai_evidence(
                 && input["latest_user_request"] == expected_question
                 && input.get("playbook_evidence").is_none()
                 && input["available_views"][0]["fields"]
-                    .as_array()
-                    .unwrap()
-                    .iter()
-                    .any(|field| field["name"] == "service" && field["type"] == "keyword")
+                    .as_str()
+                    .is_some_and(|table| {
+                        table.starts_with("fields[") && table.contains("service,eq,keyword")
+                    })
                 && (if continuation_turn {
                     input["prior_conversation_context"]
                         .as_str()
@@ -1772,7 +1770,15 @@ async fn assert_bounded_ai_evidence(
                     }
                 && input["sources"][0]["records_examined"].as_u64().unwrap_or_default() >= 3
                 && input["sources"][0]["aggregation_field"] == "service"
-                && input["sources"][0]["aggregations"].as_array().unwrap().len() == 2
+                && if empty_filters {
+                    input["sources"][0]["aggregations"]
+                        .as_str()
+                        .is_some_and(|table| table.starts_with("aggregations[2]{"))
+                } else {
+                    input["sources"][0]["aggregations"]
+                        .as_array()
+                        .is_some_and(|buckets| buckets.len() == 2)
+                }
         })
         .respond_with(
             ResponseTemplate::new(200)
@@ -2138,10 +2144,16 @@ async fn assert_bounded_ai_evidence(
             "adaptive_follow_up"
         );
     }
-    assert_eq!(
-        analysis_inputs[0]["sources"][0]["aggregations"][0]["count"],
-        60
-    );
+    if empty_filters {
+        assert!(analysis_inputs[0]["sources"][0]["aggregations"]
+            .as_str()
+            .is_some_and(|table| table.starts_with("aggregations[2]{") && table.contains("60")));
+    } else {
+        assert_eq!(
+            analysis_inputs[0]["sources"][0]["aggregations"][0]["count"],
+            60
+        );
+    }
     assert!(body["caveats"].as_array().unwrap().iter().any(|caveat| {
         caveat
             .as_str()
